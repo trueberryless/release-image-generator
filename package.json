@@ -37,22 +37,22 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
-    "@axe-core/playwright": "^4.13.0",
+    "@axe-core/playwright": "^4.14.1",
     "@changesets/changelog-github": "^0.7.0",
     "@changesets/cli": "^2.31.1",
-    "@playwright/test": "^1.63.0",
-    "@trivago/prettier-plugin-sort-imports": "6.0.2",
+    "@playwright/test": "^1.66.1",
+    "@trivago/prettier-plugin-sort-imports": "7.0.0",
     "@types/culori": "^4.0.1",
     "@types/node": "^26.6.4",
-    "@vitest/coverage-v8": "^5.0.3",
-    "knip": "^6.39.0",
-    "oxlint": "^1.86.0",
-    "prettier": "3.9.9",
-    "prettier-plugin-astro": "1.1.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "knip": "^6.57.0",
+    "oxlint": "^1.99.0",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
     "typescript": "^6.0.3",
-    "vitest": "^5.0.3"
+    "vitest": "^5.1.2"
   },
-  "packageManager": "pnpm@11.28.0",
+  "packageManager": "pnpm@12.6.0",
   "engines": {
     "node": ">=24"
   }
