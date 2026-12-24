@@ -87,4 +87,5 @@ function parseSeed(value: string | null) {
 }
 
 export type ImageOptionsResult =
-  { error: string } | { options: ImageGeneratorOptions };
+  | { error: string }
+  | { options: ImageGeneratorOptions };

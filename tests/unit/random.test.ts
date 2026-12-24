@@ -11,11 +11,7 @@ describe("createRandom", () => {
     const first = createRandom(42);
     const second = createRandom(42);
 
-    expect([first(), first(), first()]).toEqual([
-      second(),
-      second(),
-      second(),
-    ]);
+    expect([first(), first(), first()]).toEqual([second(), second(), second()]);
   });
 
   test("returns values in the range [0, 1)", () => {

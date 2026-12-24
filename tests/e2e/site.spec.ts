@@ -102,9 +102,7 @@ test.describe("landing page", () => {
     expect(bodies[0]).not.toBe(bodies[1]);
   });
 
-  test("goes back and forth between the generated images", async ({
-    page,
-  }) => {
+  test("goes back and forth between the generated images", async ({ page }) => {
     const seed = page.getByLabel("Seed");
     const generate = page.getByRole("button", { name: "New image" });
     const back = page.getByRole("button", { name: "Back" });
@@ -219,7 +217,9 @@ test.describe("landing page", () => {
 
 test.describe("API", () => {
   test("returns a png by default", async ({ request }) => {
-    const response = await request.get("/api/generateImage?text=Hello&width=200&height=120");
+    const response = await request.get(
+      "/api/generateImage?text=Hello&width=200&height=120"
+    );
     const body = await response.body();
 
     expect(response.status()).toBe(200);
@@ -230,7 +230,9 @@ test.describe("API", () => {
   });
 
   test("returns a jpeg when requested", async ({ request }) => {
-    const response = await request.get("/api/generateImage?imageFormat=jpg&width=200&height=120");
+    const response = await request.get(
+      "/api/generateImage?imageFormat=jpg&width=200&height=120"
+    );
 
     expect(response.headers()["content-type"]).toBe("image/jpeg");
   });
@@ -238,8 +240,12 @@ test.describe("API", () => {
   test("returns the same image for the same seed and caches it", async ({
     request,
   }) => {
-    const first = await request.get("/api/generateImage?seed=12&text=Seed&width=200&height=120");
-    const second = await request.get("/api/generateImage?seed=12&text=Seed&width=200&height=120");
+    const first = await request.get(
+      "/api/generateImage?seed=12&text=Seed&width=200&height=120"
+    );
+    const second = await request.get(
+      "/api/generateImage?seed=12&text=Seed&width=200&height=120"
+    );
 
     expect(first.headers()["cache-control"]).toBe(
       "public, max-age=86400, immutable"
@@ -248,7 +254,9 @@ test.describe("API", () => {
   });
 
   test("does not cache images without a seed", async ({ request }) => {
-    const response = await request.get("/api/generateImage?width=200&height=120");
+    const response = await request.get(
+      "/api/generateImage?width=200&height=120"
+    );
 
     expect(response.headers()["cache-control"]).toBe("public, max-age=0");
   });
@@ -459,7 +467,9 @@ test.describe("accessibility", () => {
     await page.getByLabel("Seed").press("Tab");
 
     await expect(
-      page.getByRole("img", { name: "Generated image with the text “v3.0”, seed 12" })
+      page.getByRole("img", {
+        name: "Generated image with the text “v3.0”, seed 12",
+      })
     ).toBeVisible();
   });
 
