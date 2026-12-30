@@ -1,6 +1,10 @@
 import { describe, expect, test } from "vitest";
 
-import { MAX_SEED, parseImageOptions } from "../../src/lib/options";
+import {
+  MAX_SEED,
+  MAX_TEXT_LENGTH,
+  parseImageOptions,
+} from "../../src/lib/options";
 import type { ImageGeneratorOptions } from "../../src/lib/types";
 
 function parse(query = "") {
@@ -58,6 +62,18 @@ describe("parseImageOptions", () => {
     ["patternType=zigzag", "Invalid patternType"],
   ])("rejects %s", (query, error) => {
     expect(parse(query)).toEqual({ error });
+  });
+
+  test("cuts off text that is too long", () => {
+    expect(parseOptions(`text=${"a".repeat(MAX_TEXT_LENGTH + 1)}`).text).toBe(
+      "a".repeat(MAX_TEXT_LENGTH)
+    );
+  });
+
+  test("does not split a character when cutting off text", () => {
+    expect(
+      parseOptions(`text=${"\u{1F680}".repeat(MAX_TEXT_LENGTH + 1)}`).text
+    ).toBe("\u{1F680}".repeat(MAX_TEXT_LENGTH));
   });
 
   test("treats an empty pattern as random", () => {
