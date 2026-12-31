@@ -5,6 +5,7 @@ import {
   DEFAULT_WIDTH,
   MAX_SEED,
   MAX_SIZE,
+  MAX_TEXT_LENGTH,
   MIN_SIZE,
 } from "../lib/options";
 import {
@@ -70,6 +71,7 @@ const imageFormats = Object.values(SupportedImageFormat).filter(
             <input
               autocomplete="off"
               id="text"
+              maxlength={MAX_TEXT_LENGTH}
               name="text"
               placeholder="v1.0.0"
               type="text"

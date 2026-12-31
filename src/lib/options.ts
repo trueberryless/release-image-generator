@@ -12,6 +12,7 @@ export const DEFAULT_HEIGHT = 1080;
 export const MIN_SIZE = 100;
 export const MAX_SIZE = 4000;
 export const MAX_SEED = 9007199254740990;
+export const MAX_TEXT_LENGTH = 200;
 
 export function parseImageOptions(params: URLSearchParams): ImageOptionsResult {
   const fontFamily = parseEnum(
@@ -57,7 +58,7 @@ export function parseImageOptions(params: URLSearchParams): ImageOptionsResult {
       patternType,
       primaryColor: params.get("primaryColor") || undefined,
       seed: parseSeed(params.get("seed")),
-      text: params.get("text") ?? undefined,
+      text: parseText(params.get("text")),
       width: parseSize(params.get("width"), DEFAULT_WIDTH),
     },
   };
@@ -84,6 +85,12 @@ function parseSeed(value: string | null) {
   return Number.isFinite(seed)
     ? Math.max(0, Math.min(MAX_SEED, seed))
     : undefined;
+}
+
+function parseText(value: string | null) {
+  if (value === null) return undefined;
+
+  return Array.from(value).slice(0, MAX_TEXT_LENGTH).join("");
 }
 
 export type ImageOptionsResult =

@@ -10,7 +10,7 @@ This project generates random images with customizable patterns, colors, and tex
 
 | Parameter | Type | Default | Options |
 |-----------|------|---------|---------|
-| `text` | string | none | Any text to display |
+| `text` | string | none | Any text to display, cut off after 200 characters |
 | `width` | number | 1920 | Any positive integer |
 | `height` | number | 1080 | Any positive integer |
 | `fontFamily` | string | readexpro | See supported fonts below |
