@@ -1,5 +1,13 @@
 # release-image-generator
 
+## 0.6.1
+
+### Patch Changes
+
+- [#92](https://github.com/trueberryless/release-image-generator/pull/92) [`1582c31`](https://github.com/trueberryless/release-image-generator/commit/1582c313d6ff3999848c3e1ff3e0d8c528cdb69a) Thanks [@trueberryless](https://github.com/trueberryless)! - Improves response times for images with a `seed` by caching them on the CDN until the next deployment.
+
+- [#92](https://github.com/trueberryless/release-image-generator/pull/92) [`1582c31`](https://github.com/trueberryless/release-image-generator/commit/1582c313d6ff3999848c3e1ff3e0d8c528cdb69a) Thanks [@trueberryless](https://github.com/trueberryless)! - Fixes a problem where the image text had no length limit. Text longer than 200 characters is now cut off.
+
 ## 0.6.0
 
 ### Minor Changes
